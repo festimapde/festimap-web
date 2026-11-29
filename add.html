@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>festimap – Einladung</title>
+<meta name="apple-itunes-app" content="app-id=6757937811">
+<meta property="og:title" content="Komm zu festimap 🎪">
+<meta property="og:description" content="Dein Festivalsommer. Gemeinsam geplant.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 24px;
+         background: radial-gradient(circle at 50% 0%, rgba(207,68,16,.35), transparent 60%), #0C0A10;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #F5F2F7; }
+  .card { width: 100%; max-width: 380px; text-align: center; }
+  .logo { width: 84px; height: 84px; border-radius: 24px; margin: 0 auto 20px; display: grid; place-items: center;
+          background: linear-gradient(135deg, #CF4410, #C2255C); font-size: 40px; box-shadow: 0 12px 30px rgba(207,68,16,.4); }
+  h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  p { color: #A39DAD; font-size: 16px; line-height: 1.45; margin-bottom: 28px; }
+  .who { color: #FF8A33; font-weight: 700; }
+  a.btn { display: block; padding: 17px; border-radius: 16px; font-weight: 700; font-size: 17px; text-decoration: none; margin-bottom: 12px; }
+  .primary { background: linear-gradient(135deg, #CF4410, #C2255C); color: #fff; }
+  .secondary { background: #1C1822; color: #F5F2F7; }
+  small { display: block; color: #6F6879; margin-top: 18px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🎪</div>
+  <h1 id="title">Komm zu festimap</h1>
+  <p id="text">Du wurdest eingeladen.</p>
+  <a class="btn primary" id="open" href="#">In festimap öffnen</a>
+  <a class="btn secondary" href="https://apps.apple.com/app/id6757937811">App laden</a>
+  <small>Noch keine App? Erst laden, dann den Link nochmal antippen.</small>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const page = location.pathname.includes("join") ? "join" : "add";
+  const value = page === "join" ? q.get("c") : q.get("u");
+  const clean = (s) => (s || "").replace(/[^a-zA-Z0-9_\-]/g, "");
+  const v = clean(value);
+  if (page === "add" && v) {
+    document.getElementById("title").textContent = "Freundschaftsanfrage";
+    document.getElementById("text").innerHTML = '<span class="who">@' + v + '</span> möchte mit dir auf festimap befreundet sein.';
+  } else if (page === "join" && v) {
+    document.getElementById("title").textContent = "Crew-Einladung";
+    document.getElementById("text").textContent = "Du wurdest in eine Festival-Crew eingeladen. Plant gemeinsam Acts, Packliste und Kosten.";
+  }
+  const deep = v ? "festimap://" + page + "/" + v : "festimap://home";
+  document.getElementById("open").href = deep;
+</script>
+</body>
+</html>
