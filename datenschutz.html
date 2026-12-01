@@ -4,65 +4,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutzerklärung – festimap</title>
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
-  :root{ --bg:#0f0f12; --card:#17171c; --fg:#f2f2f5; --muted:#a0a0aa; --accent:#ff6a1a; }
+  @font-face{font-family:'Syne';src:url('assets/fonts/syne-latin-wght-normal.woff2') format('woff2');font-weight:400 800;font-display:swap}
+  @font-face{font-family:'DM Sans';src:url('assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+  :root{--bg:#0E0B0A;--fg:#F7F2EE;--muted:rgba(247,242,238,.66);--accent:#FF8A33;--line:rgba(247,242,238,.08)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
-  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+  ::selection{background:#FF6E00;color:#140D0A}
+  :focus-visible{outline:2px solid #FF6E00;outline-offset:3px;border-radius:6px}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 96px}
   a{color:var(--accent)}
-  .brand{font-weight:800;font-size:20px;letter-spacing:.3px;margin-bottom:28px;display:inline-block;text-decoration:none;color:var(--fg)}
-  h1{font-size:30px;margin:0 0 6px}
-  .meta{color:var(--muted);font-size:14px;margin-bottom:28px}
-  h2{font-size:18px;margin:30px 0 8px}
-  p{margin:0 0 12px}
-  .back{display:inline-block;margin-top:40px;color:var(--accent);text-decoration:none;font-weight:600}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--fg);text-decoration:none;margin-bottom:40px}
+  .brand svg{width:28px;height:28px}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(34px,6vw,52px);letter-spacing:-.03em;line-height:1.05;margin:0 0 10px}
+  .meta{color:var(--muted);font-size:14px;padding-bottom:24px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+  h2{font-family:'Syne',sans-serif;font-size:19px;margin:36px 0 10px}
+  p,li{color:var(--muted);font-size:15px;margin:0 0 12px}
+  strong{color:var(--fg)}
+  .back{display:inline-block;margin-top:44px;font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="brand" href="/">festimap</a>
+    <a class="brand" href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><circle cx="512" cy="512" r="380" fill="#FF6E00"/><g transform="translate(-22 -16)" fill="#140D0A"><path d="M332 512V434c0-57.4 46.6-104 104-104h300c-8 64-56 110-128 110H478c-60 0-112 26-146 72z"/><path d="M344 612c0-64 51-116 115-116h187c-6 54-44 86-96 86h-48c-22.1 0-40 17.9-40 40v68c0 21-17 36-38 36h-42c-21 0-38-15-38-36z"/></g></svg>festimap</a>
     <h1>Datenschutzerklärung</h1>
-    <div class="meta">Stand: 26. Juni 2026</div>
+    <div class="meta">Stand: 1. Dezember 2026</div>
+    <p>Verantwortlich: Festimap (Gesellschaft bürgerlichen Rechts in Gründung), Jonathan Kalkreuth und Cornelius Heinrich · Prager Str. 53 · 04317 Leipzig · E-Mail: <a href="mailto:info@festimap.de">info@festimap.de</a></p>
 
-    <p>Festimap (Gesellschaft bürgerlichen Rechts in Gründung) · Prager Str. 53 · 04317 Leipzig · E-Mail: <a href="mailto:info@festimap.de">info@festimap.de</a></p>
+<h2>1. Allgemeine Hinweise</h2>
+<p>Diese Datenschutzerklärung informiert Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten bei der Nutzung unserer Website festimap.de sowie unserer App festimap für iPhone und iPad.</p>
 
-    <h2>1. Allgemeine Hinweise</h2>
-    <p>Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und Zweck der Verarbeitung personenbezogener Daten bei der Nutzung unserer Website sowie unserer mobilen Anwendung festimap.</p>
+<h2>2. Website: Server-Logfiles</h2>
+<p>Beim Aufruf unserer Website werden durch unseren Hosting-Anbieter automatisch Informationen erfasst: Datum und Uhrzeit des Zugriffs, IP-Adresse, aufgerufene Seite, Referrer-URL, Browsertyp und -version sowie Betriebssystem. Diese Daten dienen dem sicheren Betrieb der Website und werden nicht mit anderen Daten zusammengeführt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
 
-    <h2>2. Datenerfassung auf der Website</h2>
-    <p>Beim Aufruf unserer Website werden automatisch Informationen erfasst (Server-Logfiles): Datum und Uhrzeit des Zugriffs, IP-Adresse, Referrer-URL, Browsertyp und Version, Betriebssystem, Internet Service Provider. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+<h2>3. Website: keine Cookies, kein Tracking</h2>
+<p>Unsere Website setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Schriftarten und Bilder werden direkt von unserem eigenen Server geladen; es wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut. Klicken Sie auf einen Link zum App Store, gelten ab dort die Datenschutzbestimmungen von Apple.</p>
 
-    <h2>3. Cookies</h2>
-    <p>Unsere Website verwendet Cookies. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (technisch notwendige Cookies) sowie Art. 6 Abs. 1 lit. a DSGVO (Einwilligung für optionale Cookies). Sie können Ihre Cookie-Einstellungen jederzeit anpassen.</p>
+<h2>4. Nutzung der App</h2>
+<p>Bei Nutzung der App verarbeiten wir technische Gerätedaten (z. B. Gerätetyp, Betriebssystemversion), Nutzungsdaten innerhalb der App sowie Ihre Interaktionen (z. B. gemerkte Festivals). Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.</p>
 
-    <h2>4. Nutzung der App</h2>
-    <p>Bei Nutzung der festimap App werden folgende Daten verarbeitet: technische Gerätedaten, Nutzungsdaten innerhalb der App sowie Interaktionen (z. B. gespeicherte Festivals, Favoriten). Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.</p>
+<h2>5. Benutzerkonto und Anmeldung</h2>
+<p>Bei der Registrierung verarbeiten wir Ihre E-Mail-Adresse, Ihren Benutzernamen und Ihr Passwort (ausschließlich verschlüsselt gespeichert). Melden Sie sich mit Apple oder Google an, erhalten wir von diesem Anbieter Ihre E-Mail-Adresse (bei Apple auf Wunsch eine anonyme Weiterleitungsadresse) und ggf. Ihren Namen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+<p>Sie können Ihr Konto jederzeit in der App unter Profil › Einstellungen löschen. Dabei werden Ihre Kontodaten und Inhalte gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
-    <h2>5. Benutzerkonten</h2>
-    <p>Bei Erstellung eines Benutzerkontos verarbeiten wir: E-Mail-Adresse, ggf. Benutzername und Passwort (verschlüsselt gespeichert). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+<h2>6. Profil, Freunde und Crew-Inhalte</h2>
+<p>Freiwillige Angaben wie Profilbild, Anzeigename und Bio sind für Ihre Freunde sichtbar. Inhalte, die Sie in einer Crew teilen – etwa Chat-Nachrichten, Packliste, Aufgaben, Ausgaben, Camps und Treffpunkte – sind für die Mitglieder dieser Crew sichtbar. Direktnachrichten sehen nur Sie und Ihr Gesprächspartner. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
 
-    <h2>6. Standortdaten</h2>
-    <p>Unsere App verarbeitet Standortdaten ausschließlich nach Ihrer ausdrücklichen Zustimmung und nur für die nachfolgend genannten Zwecke:</p>
-    <p><strong>a) Orientierung und Umgebung:</strong> Anzeige von Festivals und Orten in Ihrer Nähe sowie Ihrer eigenen Position auf der Festivalkarte.</p>
-    <p><strong>b) Standortfreigabe mit Ihrer Crew (Live-Standort):</strong> Wenn Sie diese Funktion in der App aktiv einschalten, wird Ihr aktueller Standort an die Mitglieder Ihrer Festival-Crew übermittelt, damit Sie sich auf dem Festivalgelände gegenseitig wiederfinden können. Ihr Standort wird ausschließlich mit den Mitgliedern derselben Crew geteilt und ist für andere Nutzerinnen und Nutzer nicht sichtbar. Damit der Standort auch bei geschlossener oder im Hintergrund laufender App aktualisiert werden kann, nutzt die App – mit Ihrer Zustimmung – die Hintergrund-Standortberechtigung Ihres Geräts.</p>
-    <p>Die Standortfreigabe ist freiwillig, standardmäßig deaktiviert (Opt-in) und kann jederzeit in der App mit einem Tippen wieder ausgeschaltet werden. Beim Ausschalten wird Ihr zuletzt übermittelter Standort umgehend von unseren Servern gelöscht. Aus Sicherheitsgründen endet eine aktive Freigabe zudem automatisch spätestens nach 8 Stunden. Die Verarbeitung und Speicherung der Standortdaten erfolgt auf der von uns genutzten Backend-Infrastruktur des Anbieters Supabase. Darüber hinaus können Sie die Standortberechtigung jederzeit in den Einstellungen Ihres Geräts vollständig entziehen.</p>
-    <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).</p>
+<h2>7. Standortdaten</h2>
+<p>Die App verarbeitet Standortdaten nur nach Ihrer ausdrücklichen Zustimmung über die Standortberechtigung Ihres Geräts und nur für die folgenden Zwecke:</p>
+<p><strong>a) Orientierung:</strong> Anzeige Ihrer eigenen Position auf der Festivalkarte und Routen zu Camps, Treffpunkten und Freunden. Diese Position verlässt Ihr Gerät dabei nicht.</p>
+<p><strong>b) Live-Standort mit Ihrer Crew:</strong> Wenn Sie die Freigabe aktiv einschalten, wird Ihr aktueller Standort an die Mitglieder Ihrer Festival-Crew übermittelt, damit Sie sich auf dem Gelände wiederfinden. Der Standort ist nur für diese Crew sichtbar. Damit er auch im Hintergrund aktualisiert werden kann, nutzt die App – mit Ihrer Zustimmung – die Hintergrund-Standortberechtigung. Die Freigabe ist standardmäßig ausgeschaltet, lässt sich jederzeit mit einem Tippen beenden und endet automatisch spätestens nach 10 Stunden. Beim Beenden wird Ihr zuletzt übermittelter Standort von unseren Servern gelöscht.</p>
+<p><strong>c) SOS-Notfallfunktion:</strong> Lösen Sie in der Karte „Crew alarmieren“ aus, übermitteln wir Ihre Nutzer-ID, die Crew, das Festival, den Zeitpunkt und – sofern verfügbar – Ihre aktuellen Koordinaten an unseren Server. Alle Mitglieder Ihrer Crew erhalten daraufhin eine Push-Mitteilung, und Ihre Live-Standortfreigabe wird gestartet. Die Funktion ersetzt nicht den Notruf 112. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, im Notfall zusätzlich Art. 6 Abs. 1 lit. d DSGVO (Schutz lebenswichtiger Interessen).</p>
+<p>Rechtsgrundlage für a) und b): Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie können die Standortberechtigung jederzeit in den Einstellungen Ihres Geräts entziehen.</p>
 
-    <h2>7. Push-Benachrichtigungen</h2>
-    <p>Unsere App kann Push-Benachrichtigungen senden. Sie können Push-Benachrichtigungen jederzeit in den Einstellungen Ihres Geräts deaktivieren. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO.</p>
+<h2>8. Karten und Offline-Karte</h2>
+<p>Für die Kartenanzeige nutzt die App Apple Karten (MapKit) der Apple Inc. Dabei werden die angezeigten Kartenausschnitte bei Apple abgerufen. Speichern Sie eine Offline-Karte, werden die Kartenkacheln sowie Camps, Treffpunkte und wichtige Orte des Festivals ausschließlich lokal auf Ihrem Gerät abgelegt; Sie können die Offline-Karte in der App jederzeit löschen. Die Wettervorhersage auf der Karte rufen wir für die Koordinaten des Festivalgeländes (nicht Ihres Standorts) bei Open-Meteo ab; dabei wird technisch bedingt Ihre IP-Adresse übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.</p>
 
-    <h2>8. Kontaktaufnahme</h2>
-    <p>Wenn Sie uns kontaktieren, werden Ihre Angaben zur Bearbeitung Ihrer Anfrage gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.</p>
+<h2>9. Push-Benachrichtigungen</h2>
+<p>Wenn Sie Mitteilungen erlauben, speichern wir ein Geräte-Token, um Ihnen über den Apple Push Notification Service Hinweise zu senden (z. B. Freundschaftsanfragen, Crew-Nachrichten, SOS-Alarme). Sie können Mitteilungen jederzeit in den Einstellungen Ihres Geräts deaktivieren. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO.</p>
 
-    <h2>9. Speicherdauer</h2>
-    <p>Personenbezogene Daten werden nur so lange gespeichert, wie dies zur Erfüllung der jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.</p>
+<h2>10. Empfänger und Dienstleister</h2>
+<p>Für den Betrieb der App nutzen wir die Backend-Infrastruktur der Supabase Inc. (Datenbank, Anmeldung, Dateispeicher). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit dabei Daten in Drittländer übermittelt werden, erfolgt dies auf Grundlage von EU-Standardvertragsklauseln. Daneben werden Daten an Apple übermittelt, soweit dies für App Store, Anmeldung mit Apple, Karten und Push-Mitteilungen erforderlich ist. Wir verkaufen keine personenbezogenen Daten.</p>
 
-    <h2>10. Ihre Rechte</h2>
-    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Zudem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+<h2>11. Kontaktaufnahme</h2>
+<p>Wenn Sie uns kontaktieren, speichern wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.</p>
 
-    <h2>11. Änderungen</h2>
-    <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an rechtliche Anforderungen oder Änderungen unserer Leistungen anzupassen.</p>
+<h2>12. Speicherdauer</h2>
+<p>Personenbezogene Daten werden nur so lange gespeichert, wie dies für die genannten Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.</p>
 
+<h2>13. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Zudem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren, etwa beim Sächsischen Datenschutz- und Transparenzbeauftragten.</p>
+
+<h2>14. Änderungen</h2>
+<p>Wir passen diese Datenschutzerklärung an, wenn sich rechtliche Anforderungen oder unsere Leistungen ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
     <a class="back" href="/">← Zurück zur Startseite</a>
   </div>
 </body>
