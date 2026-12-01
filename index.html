@@ -124,33 +124,87 @@ nav .logo{justify-self:center;font-size:19px}
 .mqi i{width:5px;height:5px;border-radius:50%;background:var(--o);display:inline-block;font-style:normal}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ── PINNED SCROLL ── */
-#pin-wrap{position:relative;height:520vh}
-#pin-inner{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
-.pin-bg{position:absolute;inset:0;transition:background 1s ease}
-.pin-bg.s0{background:radial-gradient(ellipse at 78% 50%,rgba(140,45,6,.5) 0%,var(--bg) 62%)}
-.pin-bg.s1{background:radial-gradient(ellipse at 70% 60%,rgba(110,32,4,.5) 0%,var(--bg) 62%)}
-.pin-bg.s2{background:radial-gradient(ellipse at 74% 35%,rgba(160,55,8,.42) 0%,var(--bg) 62%)}
-.pin-bg.s3{background:radial-gradient(ellipse at 70% 70%,rgba(30,90,80,.38) 0%,var(--bg) 62%)}
-.pin-bg.s4{background:radial-gradient(ellipse at 74% 45%,rgba(170,60,10,.45) 0%,var(--bg) 62%)}
-.pin-content{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
-.pin-scene{display:none}.pin-scene.active{display:block;animation:sceneIn .6s var(--ease)}
-@keyframes sceneIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ── FUNKTIONEN: Text scrollt normal, das Handy bleibt stehen und wechselt mit ── */
+#pin-wrap{position:relative}
+.pin-bg{position:absolute;inset:0;transition:background 1.2s ease}
+.pin-bg.s0{background:radial-gradient(ellipse 60% 40% at 74% 50%,rgba(140,45,6,.32) 0%,var(--bg) 70%)}
+.pin-bg.s1{background:radial-gradient(ellipse 60% 40% at 74% 50%,rgba(110,32,4,.32) 0%,var(--bg) 70%)}
+.pin-bg.s2{background:radial-gradient(ellipse 60% 40% at 74% 50%,rgba(160,55,8,.28) 0%,var(--bg) 70%)}
+.pin-bg.s3{background:radial-gradient(ellipse 60% 40% at 74% 50%,rgba(30,90,80,.26) 0%,var(--bg) 70%)}
+.pin-bg.s4{background:radial-gradient(ellipse 60% 40% at 74% 50%,rgba(170,60,10,.3) 0%,var(--bg) 70%)}
+.pin-content{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
+.pin-scene{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding:10vh 0;opacity:.32;transition:opacity .6s var(--ease)}
+.pin-scene.active{opacity:1}
+.pin-scene:first-child{min-height:100svh}
 .pin-title{font-family:'Syne',sans-serif;font-size:clamp(44px,5.2vw,84px);font-weight:800;letter-spacing:-.04em;line-height:.92;margin-bottom:26px;text-wrap:balance}
 .pin-desc{font-size:17px;color:var(--m);line-height:1.7;max-width:420px;margin-bottom:30px}
 .pin-tags{display:flex;flex-wrap:wrap;gap:8px}
 .ptag{padding:6px 14px;border-radius:100px;border:1px solid var(--b2);font-size:13px;color:var(--m);font-weight:500}
-.pin-progress{display:flex;flex-direction:column;gap:6px;margin-top:44px;list-style:none}
-.pp-item{display:flex;align-items:center;gap:14px;padding:6px 0;font-size:14px;color:var(--m2);font-weight:500;transition:color .3s;width:max-content}
+.pin-phone{position:relative}
+.pin-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;gap:32px}
+.phone-frame{height:min(80vh,740px);aspect-ratio:654/1381;position:relative;filter:drop-shadow(0 40px 80px rgba(0,0,0,.6))}
+.ps{position:absolute;inset:0;opacity:0;transform:translateY(12px) scale(.985);transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.ps.on{opacity:1;transform:none}
+.ps img{width:100%;height:100%;object-fit:contain}
+.pin-progress{display:flex;flex-direction:column;gap:4px;list-style:none}
+.pp-item{display:flex;align-items:center;gap:12px;padding:8px 0;min-height:36px;font-size:14px;color:var(--m2);font-weight:500;transition:color .3s;width:max-content}
 .pp-item:hover{color:var(--t)}
 .pp-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(255,110,0,.45);transition:.3s var(--ease);flex-shrink:0}
 .pp-item.active{color:var(--t)}
 .pp-item.active .pp-dot{background:var(--o);border-color:var(--o);transform:scale(1.5)}
-.pin-phone{display:flex;justify-content:center;align-items:center}
-.phone-frame{width:min(320px,26vw);aspect-ratio:654/1381;position:relative;filter:drop-shadow(0 40px 80px rgba(0,0,0,.6))}
-.ps{position:absolute;inset:0;transition:opacity .5s var(--ease),transform .6s var(--ease);opacity:0;transform:translateY(16px) scale(.98)}
-.ps.on{opacity:1;transform:none}
-.ps img{width:100%;height:100%;object-fit:contain}
+@media(max-width:1180px){.pin-progress{display:none}}
+
+/* ── PRAXISBEISPIEL: EIN FESTIVALTAG ── */
+#praxis{background:#100D0B}
+.px-hd{max-width:1320px;margin:0 auto;padding:clamp(88px,12vw,140px) var(--pad) clamp(40px,5vw,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.px-hd h2{font-family:'Syne',sans-serif;font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;max-width:12ch;text-wrap:balance}
+.px-hd p{font-size:16px;color:var(--m);max-width:380px;line-height:1.6}
+#px-night{position:relative;height:100vh;height:100svh;overflow:hidden;background:#100D0B}
+.px-map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.px-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,#100D0B 0,rgba(16,13,11,.92) 22%,rgba(16,13,11,0) 42%,rgba(16,13,11,0) 66%,rgba(16,13,11,.9) 84%,#100D0B),
+  linear-gradient(#100D0B,rgba(16,13,11,0) 18%,rgba(16,13,11,0) 84%,#100D0B)}
+.px-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(30vw,400px);z-index:3}
+.px-track{display:flex;gap:6px;margin-bottom:30px}
+.px-track span{height:3px;flex:1;border-radius:3px;background:var(--b2);overflow:hidden}
+.px-track b{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left}
+.px-caps{position:relative;min-height:290px}
+.px-cap{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden}
+.px-cap:first-child{opacity:1;visibility:visible}
+.px-time{font-size:15px;font-weight:600;color:var(--o);font-variant-numeric:tabular-nums}
+.px-cap h3{margin-top:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,3.6vw,52px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.px-cap p{margin-top:16px;color:var(--m);font-size:17px;line-height:1.55;max-width:36ch}
+.px-phone{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);height:min(64vh,580px);aspect-ratio:654/1381;z-index:3}
+.px-phone img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.px-phone img:first-child{opacity:1}
+.px-thumb{display:none}
+.px-clock{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-radius:100px;background:rgba(26,21,19,.86);border:1px solid var(--b2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.px-clock i{width:7px;height:7px;border-radius:50%;background:#34C759}
+.px-area{font:600 26px 'DM Sans',sans-serif;fill:rgba(247,242,238,.42);letter-spacing:.01em}
+.px-sub{font:500 15px 'DM Sans',sans-serif;fill:rgba(247,242,238,.38)}
+.px-pl{font:700 15px 'DM Sans',sans-serif;fill:#F7F2EE}
+.px-pl-m{font:500 13px 'DM Sans',sans-serif;fill:rgba(247,242,238,.62)}
+@media (max-width:900px){
+  .px-shade{background:linear-gradient(#100D0B,rgba(16,13,11,0) 18%,rgba(16,13,11,0) 50%,#100D0B 82%)}
+  .px-phone{display:none}
+  .px-clock{top:84px;bottom:auto}
+  .px-copy{left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));top:auto;transform:none;width:auto;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:24px;background:rgba(26,21,19,.92);border:1px solid var(--b2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .px-thumb{display:block;position:relative;width:76px;aspect-ratio:654/1381;grid-row:1/3}
+  .px-thumb img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+  .px-thumb img:first-child{opacity:1}
+  .px-track{margin-bottom:14px}
+  .px-caps{min-height:178px}
+  .px-cap h3{font-size:clamp(21px,6vw,25px);margin-top:4px}
+  .px-cap p{font-size:14px;line-height:1.45;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  #px-night{height:auto;display:grid}
+  #px-night .px-map{position:relative;height:70vh}
+  .px-shade,.px-clock,.px-track,.px-thumb,.px-phone{display:none}
+  .px-copy{position:relative;inset:auto;transform:none;width:auto;margin:40px var(--pad);background:none;border:0;padding:0;display:block}
+  .px-caps{min-height:0;display:grid;gap:36px}
+  .px-cap{position:static;opacity:1;visibility:visible}
+}
 
 /* ── FEATURES (Liste statt Karten-Raster) ── */
 #feats{padding:clamp(88px,12vw,140px) var(--pad);background:var(--bg2)}
@@ -309,19 +363,18 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
   .nav-status{display:none}nav .logo{justify-self:start}
   .nr .btn{display:none}
   .hsub{flex-direction:column;align-items:flex-start;gap:24px}.hscroll{display:none}
-  #pin-wrap{height:auto}
-  #pin-inner{position:relative;height:auto;display:block;padding:72px 0}
+  #pin-wrap{padding:72px 0}
   .pin-content{grid-template-columns:minmax(0,1fr);gap:0}
   .ht{font-size:clamp(34px,10.2vw,80px)}
   .pin-title{font-size:clamp(34px,9.4vw,64px)}
   .ups-t{font-size:clamp(40px,11vw,96px)}
   .feats-t,#get h2{font-size:clamp(34px,9.6vw,64px)}
   .lg-hero{font-size:clamp(48px,14vw,108px)}
-  .pin-text .pin-scene{display:block;animation:none;padding:40px 0;border-top:1px solid var(--b)}
+  .pin-text .pin-scene{display:block;min-height:0;opacity:1;padding:40px 0;border-top:1px solid var(--b)}
   .pin-text .pin-scene:first-child{border-top:0;padding-top:0}
   .pin-scene .m-phone img{width:100%}
   .pin-scene .m-phone{display:block;width:min(240px,64vw);margin:32px auto 0;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-  .pin-progress,.pin-phone{display:none}
+  .pin-phone{display:none}
   .pin-bg{background:radial-gradient(ellipse at 70% 20%,rgba(140,45,6,.35) 0%,var(--bg) 60%)!important}
   .faq-wrap{grid-template-columns:1fr;gap:32px}.faq-side h2{position:static}
   .ft{grid-template-columns:1fr}
@@ -359,10 +412,11 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
 <!-- CHAPTER BAR -->
 <div id="chap-bar" aria-hidden="true">
   <div class="cs act" data-i="0" title="Intro"></div>
-  <div class="cs" data-i="1" title="Features"></div>
-  <div class="cs" data-i="2" title="Alles drin"></div>
-  <div class="cs" data-i="3" title="Updates"></div>
-  <div class="cs" data-i="4" title="FAQ"></div>
+  <div class="cs" data-i="1" title="Funktionen"></div>
+  <div class="cs" data-i="2" title="Ein Festivaltag"></div>
+  <div class="cs" data-i="3" title="Alles drin"></div>
+  <div class="cs" data-i="4" title="Updates"></div>
+  <div class="cs" data-i="5" title="FAQ"></div>
 </div>
 
 <!-- MENU -->
@@ -370,7 +424,8 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
   <button class="mcls" data-close-menu aria-label="Menü schließen"><svg width="22" height="22"><use href="#i-x"/></svg></button>
   <div class="mlinks" role="navigation" aria-label="Hauptmenü">
     <a href="#hero" data-menu-link data-home>Home</a>
-    <a href="#pin-wrap" data-menu-link>Features</a>
+    <a href="#pin-wrap" data-menu-link>Funktionen</a>
+    <a href="#praxis" data-menu-link>Ein Festivaltag</a>
     <a href="#ups" data-menu-link>Updates</a>
     <a href="#faq" data-menu-link>FAQ</a>
     <a href="#" data-menu-link data-legal="about">Über uns</a>
@@ -467,40 +522,49 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
 </div></div>
 
 <!-- PINNED FEATURE SCROLL -->
-<section id="pin-wrap" aria-label="Features">
-  <div id="pin-inner">
+<section id="pin-wrap" aria-label="Funktionen">
     <div class="pin-bg s0" id="pbg" aria-hidden="true"></div>
     <div class="pin-content">
       <div class="pin-text">
-        <div class="pin-scene active" id="ps0">
+        <article class="pin-scene active" id="ps0" data-i="0">
           <h2 class="pin-title">Entdecke<br>mehr.</h2>
           <p class="pin-desc">Festivals in Deutschland, Österreich und der Schweiz – von groß bis klein. Such nach Name, Stadt oder Genre und merk dir deine Favoriten mit einem Tippen.</p>
           <div class="pin-tags"><span class="ptag">Ganz DACH</span><span class="ptag">Suche &amp; Filter</span><span class="ptag">Countdown</span></div>
           <picture class="m-phone"><source srcset="assets/mockup-entdecken.webp" type="image/webp"><img src="assets/mockup-entdecken.png" width="654" height="1381" alt="festimap: Liste aller Festivals mit Datum, Ort und Genre" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="pin-scene" id="ps1">
+        </article>
+        <article class="pin-scene" id="ps1" data-i="1">
           <h2 class="pin-title">Plant<br>gemeinsam.</h2>
           <p class="pin-desc">Crew gründen, Freunde einladen – Chat, Packliste und Ausgaben an einem Ort. Nach dem Festival zeigt festimap, wer wem was schuldet.</p>
           <div class="pin-tags"><span class="ptag">Ausgaben teilen</span><span class="ptag">Packliste</span><span class="ptag">Crew-Chat</span></div>
           <picture class="m-phone"><source srcset="assets/mockup-planung.webp" type="image/webp"><img src="assets/mockup-planung.png" width="654" height="1381" alt="festimap: Ausgaben der Crew mit Übersicht, wer wem was schuldet" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="pin-scene" id="ps2">
+        </article>
+        <article class="pin-scene" id="ps2" data-i="2">
           <h2 class="pin-title">Sieh, wer<br>dabei ist.</h2>
           <p class="pin-desc">Auf jeder Festivalseite siehst du, welche Freunde hingehen. Ein Tippen auf „Planen“, und eure Crew steht.</p>
           <div class="pin-tags"><span class="ptag">Freunde</span><span class="ptag">Festival-Details</span><span class="ptag">Merken</span></div>
           <picture class="m-phone"><source srcset="assets/mockup-freunde.webp" type="image/webp"><img src="assets/mockup-freunde.png" width="654" height="1381" alt="festimap: Festivalseite des Hurricane Festivals mit Freunden, die hingehen" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="pin-scene" id="ps3">
+        </article>
+        <article class="pin-scene" id="ps3" data-i="3">
           <h2 class="pin-title">Findet<br>euch.</h2>
           <p class="pin-desc">Camp setzen, Treffpunkt markieren, Freunde live auf der Karte sehen – und mit dem Wetter im Blick über das Gelände laufen.</p>
           <div class="pin-tags"><span class="ptag">Crew live</span><span class="ptag">Treffpunkte</span><span class="ptag">Top Camps</span></div>
           <picture class="m-phone"><source srcset="assets/mockup-campmap.webp" type="image/webp"><img src="assets/mockup-campmap.png" width="654" height="1381" alt="festimap: Campkarte mit Camps und Freunden auf dem Festivalgelände" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="pin-scene" id="ps4">
+        </article>
+        <article class="pin-scene" id="ps4" data-i="4">
           <h2 class="pin-title">Alles im<br>Blick.</h2>
           <p class="pin-desc">Dein Festival-Dashboard: Countdown zum nächsten Festival, deine Crew und deine Badges – sobald du die App öffnest.</p>
           <div class="pin-tags"><span class="ptag">Countdown</span><span class="ptag">Deine Crew</span><span class="ptag">Badges</span></div>
           <picture class="m-phone"><source srcset="assets/mockup-uebersicht.webp" type="image/webp"><img src="assets/mockup-uebersicht.png" width="654" height="1381" alt="festimap: Startseite mit Countdown zum nächsten Festival und Crew" loading="lazy" decoding="async"></picture>
+        </article>
+      </div>
+      <div class="pin-phone">
+        <div class="pin-sticky">
+        <div class="phone-frame" aria-hidden="true">
+          <div class="ps on" id="psc0"><picture><source srcset="assets/mockup-entdecken.webp" type="image/webp"><img src="assets/mockup-entdecken.png" width="654" height="1381" alt="" decoding="async"></picture></div>
+          <div class="ps" id="psc1"><picture><source srcset="assets/mockup-planung.webp" type="image/webp"><img src="assets/mockup-planung.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="ps" id="psc2"><picture><source srcset="assets/mockup-freunde.webp" type="image/webp"><img src="assets/mockup-freunde.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="ps" id="psc3"><picture><source srcset="assets/mockup-campmap.webp" type="image/webp"><img src="assets/mockup-campmap.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="ps" id="psc4"><picture><source srcset="assets/mockup-uebersicht.webp" type="image/webp"><img src="assets/mockup-uebersicht.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
         </div>
         <ol class="pin-progress" id="pp" aria-label="Szenen">
           <li><button class="pp-item active" data-scene="0"><span class="pp-dot"></span>Entdecken</button></li>
@@ -509,17 +573,196 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
           <li><button class="pp-item" data-scene="3"><span class="pp-dot"></span>Campkarte</button></li>
           <li><button class="pp-item" data-scene="4"><span class="pp-dot"></span>Übersicht</button></li>
         </ol>
-      </div>
-      <div class="pin-phone" aria-hidden="true">
-        <div class="phone-frame">
-          <div class="ps on" id="psc0"><picture><source srcset="assets/mockup-entdecken.webp" type="image/webp"><img src="assets/mockup-entdecken.png" width="654" height="1381" alt="" decoding="async"></picture></div>
-          <div class="ps" id="psc1"><picture><source srcset="assets/mockup-planung.webp" type="image/webp"><img src="assets/mockup-planung.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
-          <div class="ps" id="psc2"><picture><source srcset="assets/mockup-freunde.webp" type="image/webp"><img src="assets/mockup-freunde.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
-          <div class="ps" id="psc3"><picture><source srcset="assets/mockup-campmap.webp" type="image/webp"><img src="assets/mockup-campmap.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
-          <div class="ps" id="psc4"><picture><source srcset="assets/mockup-uebersicht.webp" type="image/webp"><img src="assets/mockup-uebersicht.png" width="654" height="1381" alt="" loading="lazy" decoding="async"></picture></div>
         </div>
       </div>
     </div>
+</section>
+
+<!-- PRAXISBEISPIEL: EIN FESTIVALTAG -->
+<section id="praxis" aria-labelledby="px-t">
+  <div class="px-hd rv">
+    <h2 id="px-t">Ein Festivaltag mit festimap.</h2>
+    <p>Ein Beispiel aus der Praxis: Samstag auf dem Festival, vom Ankommen bis zum Headliner. So hilft dir die App vor Ort.</p>
+  </div>
+  <div id="px-night" aria-label="Ein Festivaltag auf dem Gelände, Schritt für Schritt">
+  <svg class="px-map" id="px-map" viewBox="0 0 2400 1500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrierter Geländeplan mit Camping, Food Court, Riesenrad, Zeltbühne und Main Stage">
+    <defs>
+      <symbol id="px-tree" viewBox="-20 -20 40 40" overflow="visible">
+        <circle cx="4" cy="5" r="15" fill="rgba(0,0,0,.35)"/>
+        <circle r="15" fill="#18221A"/>
+        <circle cx="-4" cy="-4" r="9" fill="#1F2B21"/>
+      </symbol>
+      <symbol id="px-i-tent" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5zm0 6.2L16.6 18H7.4L12 9.7z" fill="#fff"/></symbol>
+      <symbol id="px-i-glass" viewBox="0 0 24 24"><path d="M6 3h12l-1 7a5 5 0 0 1-4 4.9V19h3v2H8v-2h3v-4.1A5 5 0 0 1 7 10L6 3z" fill="#fff"/></symbol>
+      <linearGradient id="px-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC48A" stop-opacity=".5"/><stop offset="1" stop-color="#FF6E00" stop-opacity="0"/></linearGradient>
+      <radialGradient id="px-warm"><stop offset="0" stop-color="#FFB36B" stop-opacity=".22"/><stop offset="1" stop-color="#FFB36B" stop-opacity="0"/></radialGradient>
+      <radialGradient id="px-haze" cx=".5" cy=".3" r=".5"><stop offset="0" stop-color="#FF8A2A" stop-opacity=".35"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="px-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9CF" stop-opacity=".3"/><stop offset="1" stop-color="#FFE9CF" stop-opacity="0"/></linearGradient>
+      <clipPath id="px-cAv"><circle r="21"/></clipPath>
+    </defs>
+
+    <rect x="-4000" y="-4000" width="10400" height="9500" fill="#100D0B"/>
+    <g id="px-cam">
+      <g id="px-ground">
+        <rect width="2400" height="1500" fill="#161511"/>
+        <g id="px-meadow"></g>
+        <!-- Bach -->
+        <path d="M-40 260C120 300 180 420 150 560S170 820 120 980 40 1240 120 1540" fill="none" stroke="#131D25" stroke-width="58" stroke-linecap="round"/>
+        <path d="M-40 260C120 300 180 420 150 560S170 820 120 980 40 1240 120 1540" fill="none" stroke="#182733" stroke-width="34" stroke-linecap="round"/>
+        <path d="M-40 260C120 300 180 420 150 560S170 820 120 980 40 1240 120 1540" fill="none" stroke="rgba(150,190,220,.07)" stroke-width="2" stroke-dasharray="30 26"/>
+        <!-- Flächen -->
+        <path d="M230 590H1040V1100H230z" fill="#1B1814" stroke="rgba(247,242,238,.05)" stroke-width="2"/>
+        <path d="M250 1170H760V1460H250z" fill="#1A1815"/>
+        <path d="M1110 150H2360V1420H1110z" fill="#1C1814"/>
+        <path d="M1760 300H2330V680H1760z" fill="#211B16"/>
+      </g>
+
+      <!-- Wege -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path id="px-road" d="M40 1120C300 1120 520 1110 760 1130S1000 1160 1080 1140" stroke="#2B2520" stroke-width="30"/>
+        <path d="M620 590V1100M230 862H1080M230 760H1040M230 980H1040" stroke="#221D19" stroke-width="16"/>
+        <path d="M1080 842C1180 836 1260 812 1340 790S1480 700 1520 650 1760 540 1880 500 2020 430 2060 400" stroke="#2A231E" stroke-width="24"/>
+        <path d="M1340 790C1380 900 1420 1000 1430 1080M1520 650C1600 760 1700 860 1750 900M1300 520C1360 560 1440 610 1520 650" stroke="#25201B" stroke-width="16"/>
+      </g>
+
+      <!-- Zaun mit Einlass -->
+      <path d="M1100 160V790M1100 900V1410M1100 160H2350M1100 1410H2350M2350 160V1410" fill="none" stroke="rgba(247,242,238,.2)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+
+      <g id="px-trees"></g>
+      <g id="px-cars"></g>
+      <g id="px-tents"></g>
+
+      <!-- Food Court -->
+      <g id="px-food"></g>
+      <g id="px-lights"></g>
+
+      <!-- Bar -->
+      <g transform="translate(1440 560)">
+        <rect width="150" height="80" rx="8" fill="#2A221D" stroke="rgba(247,242,238,.14)"/>
+        <path d="M0 0L75 40 150 0M0 80L75 40 150 80" stroke="rgba(247,242,238,.08)" fill="none"/>
+      </g>
+
+      <!-- Riesenrad -->
+      <g transform="translate(1760 1000)">
+        <circle r="96" fill="url(#px-warm)"/>
+        <g id="px-wheel">
+          <circle r="70" fill="none" stroke="rgba(247,242,238,.32)" stroke-width="3"/>
+          <circle r="62" fill="none" stroke="rgba(247,242,238,.14)" stroke-width="2"/>
+          <g id="px-spokes" stroke="rgba(247,242,238,.18)" stroke-width="2"></g>
+          <g id="px-gondolas" fill="#FFB36B"></g>
+        </g>
+        <circle r="8" fill="#3A302A" stroke="rgba(247,242,238,.4)" stroke-width="2"/>
+        <text class="px-sub" x="0" y="112" text-anchor="middle">Riesenrad</text>
+      </g>
+
+      <!-- Zeltbühne -->
+      <g transform="translate(1420 1190)">
+        <circle r="92" fill="rgba(0,0,0,.35)" transform="translate(8 10)"/>
+        <g id="px-bigtop"></g>
+        <circle r="10" fill="#4A3A32"/>
+        <text class="px-area" x="0" y="140" text-anchor="middle">Zeltbühne</text>
+      </g>
+
+      <!-- Main Stage: Backstage, Bühne, Graben, Wellenbrecher, Publikum, FOH -->
+      <g id="px-backstage">
+        <rect x="1870" y="24" width="440" height="122" rx="6" fill="#191612" stroke="rgba(247,242,238,.16)" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+        <g fill="#2B2724" stroke="rgba(247,242,238,.1)">
+          <rect x="1890" y="40" width="54" height="22" rx="2"/><rect x="1890" y="68" width="54" height="22" rx="2"/><rect x="1952" y="40" width="54" height="22" rx="2"/>
+          <rect x="2150" y="38" width="140" height="26" rx="6"/><rect x="2150" y="72" width="140" height="26" rx="6"/><rect x="2150" y="106" width="140" height="26" rx="6"/>
+        </g>
+        <g fill="rgba(160,190,210,.16)"><rect x="2272" y="42" width="12" height="18" rx="2"/><rect x="2272" y="76" width="12" height="18" rx="2"/><rect x="2272" y="110" width="12" height="18" rx="2"/></g>
+        <rect x="2030" y="44" width="90" height="52" rx="4" fill="#2A231E" stroke="rgba(247,242,238,.12)"/>
+        <path d="M2030 44l45 26 45-26M2030 96l45-26 45 26" stroke="rgba(247,242,238,.08)" fill="none"/>
+        <text class="px-sub" x="1890" y="132">Backstage</text>
+      </g>
+      <ellipse cx="2060" cy="420" rx="330" ry="250" fill="url(#px-haze)" id="px-haze" opacity=".3"/>
+      <g id="px-crowd"></g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M1880 290Q2060 304 2240 290" stroke="rgba(247,242,238,.5)" stroke-width="4"/>
+        <path d="M1868 410Q1950 424 2038 426M2082 426Q2170 424 2252 410" stroke="rgba(247,242,238,.38)" stroke-width="4"/>
+        <path d="M1846 545Q1930 562 2005 566M2115 566Q2190 562 2274 545" stroke="rgba(247,242,238,.3)" stroke-width="4"/>
+      </g>
+      <g id="px-flashes" fill="#FFF4E0"></g>
+      <g id="px-beams" opacity="0"></g>
+      <g id="px-stage">
+        <rect x="1906" y="172" width="308" height="96" rx="6" fill="rgba(0,0,0,.45)"/>
+        <rect x="1880" y="176" width="40" height="80" rx="4" fill="#211B17" stroke="rgba(247,242,238,.12)"/>
+        <rect x="2200" y="176" width="40" height="80" rx="4" fill="#211B17" stroke="rgba(247,242,238,.12)"/>
+        <rect x="1918" y="162" width="284" height="98" rx="6" fill="#26201B" stroke="rgba(247,242,238,.26)" stroke-width="2"/>
+        <path d="M1918 186H2202M1918 236H2202M1965 162V260M2013 162V260M2060 162V260M2107 162V260M2155 162V260" stroke="rgba(247,242,238,.07)" stroke-width="2"/>
+        <rect x="1918" y="260" width="284" height="10" fill="#1A1512"/>
+        <g fill="#3A322C"><rect x="1926" y="268" width="14" height="5" rx="1"/><rect x="1926" y="275" width="14" height="5" rx="1"/><rect x="1926" y="282" width="14" height="5" rx="1"/><rect x="2180" y="268" width="14" height="5" rx="1"/><rect x="2180" y="275" width="14" height="5" rx="1"/><rect x="2180" y="282" width="14" height="5" rx="1"/></g>
+        <rect id="px-scrL" x="1828" y="184" width="44" height="66" rx="3" fill="#2A231E" stroke="rgba(247,242,238,.14)"/>
+        <rect id="px-scrR" x="2248" y="184" width="44" height="66" rx="3" fill="#2A231E" stroke="rgba(247,242,238,.14)"/>
+        <g id="px-rig" fill="#FFE2BF" opacity=".35"></g>
+        <text class="px-area" x="2060" y="220" text-anchor="middle" style="fill:rgba(247,242,238,.55)">Main Stage</text>
+      </g>
+      <g fill="#2C241F" stroke="rgba(247,242,238,.2)">
+        <rect x="1888" y="462" width="24" height="24" rx="3"/><rect x="2208" y="462" width="24" height="24" rx="3"/>
+        <rect x="2010" y="590" width="100" height="58" rx="6"/>
+      </g>
+      <g fill="#FF8A2A"><rect x="2024" y="604" width="30" height="8" rx="2" opacity=".8"/><rect x="2064" y="604" width="30" height="8" rx="2" opacity=".55"/></g>
+      <g fill="#FFE2BF"><circle cx="1900" cy="474" r="3.5"/><circle cx="2220" cy="474" r="3.5"/></g>
+      <text class="px-sub" x="2060" y="672" text-anchor="middle">FOH</text>
+      <g transform="translate(1806 724)"><rect width="120" height="40" rx="6" fill="#2A221D" stroke="rgba(247,242,238,.14)"/><text class="px-sub" x="60" y="62" text-anchor="middle">Getränke</text></g>
+      <g transform="translate(2196 724)"><rect width="100" height="40" rx="6" fill="#2A221D" stroke="rgba(247,242,238,.14)"/><text class="px-sub" x="50" y="62" text-anchor="middle">Merch</text></g>
+      <g fill="#2E2A27" stroke="rgba(247,242,238,.12)"><rect x="2318" y="330" width="16" height="20" rx="2"/><rect x="2318" y="354" width="16" height="20" rx="2"/><rect x="2318" y="378" width="16" height="20" rx="2"/><rect x="2318" y="402" width="16" height="20" rx="2"/></g>
+
+      <!-- Infrastruktur -->
+      <g id="px-pois"></g>
+
+      <g transform="translate(1100 845)"><rect x="-14" y="-52" width="28" height="104" rx="6" fill="#2E2621" stroke="rgba(247,242,238,.18)"/><rect x="-36" y="62" width="72" height="26" rx="13" fill="rgba(20,13,10,.85)"/><text class="px-sub" x="0" y="80" text-anchor="middle" style="fill:rgba(247,242,238,.7)">Einlass</text></g>
+
+      <!-- Bereichsnamen -->
+      <text class="px-area" x="250" y="574">Camping C</text>
+      <text class="px-area" x="262" y="1200">Parkplatz P2</text>
+      <text class="px-area" x="1200" y="690">Food Court</text>
+
+      <!-- Route -->
+      <path id="px-route" d="M560 930C590 925 620 905 620 870L620 862C700 858 900 852 1080 842C1180 836 1260 812 1340 790C1420 768 1480 700 1520 650C1600 590 1760 540 1880 500C1960 470 2040 452 2060 412" fill="none" stroke="#FF6E00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Marker -->
+      <g id="px-mTent" transform="translate(560 930)"></g>
+      <g id="px-mMeet" transform="translate(1515 600)"></g>
+      <g id="px-crew"></g>
+
+      <g id="px-me">
+        <circle id="px-mePulse" r="14" fill="#FF6E00" opacity=".3"/>
+        <circle r="12" fill="#FF6E00" stroke="#fff" stroke-width="4"/>
+      </g>
+    </g>
+  </svg>
+  <div class="px-shade" aria-hidden="true"></div>
+
+  <div class="px-clock" aria-hidden="true"><i></i><span id="px-clock">Samstag, 14:30</span></div>
+
+  <div class="px-phone" aria-hidden="true">
+    <img decoding="async" src="assets/mockup-campmap.webp" alt="" width="654" height="1381">
+    <img decoding="async" src="assets/mockup-planung.webp" alt="" width="654" height="1381" loading="lazy">
+    <img decoding="async" src="assets/mockup-uebersicht.webp" alt="" width="654" height="1381" loading="lazy">
+    <img decoding="async" src="assets/mockup-crew.webp" alt="" width="654" height="1381" loading="lazy">
+    <img decoding="async" src="assets/mockup-entdecken.webp" alt="" width="654" height="1381" loading="lazy">
+  </div>
+
+  <div class="px-copy">
+    <div class="px-thumb" aria-hidden="true">
+      <img decoding="async" src="assets/mockup-campmap.webp" alt="">
+      <img decoding="async" src="assets/mockup-planung.webp" alt="" loading="lazy">
+      <img decoding="async" src="assets/mockup-uebersicht.webp" alt="" loading="lazy">
+      <img decoding="async" src="assets/mockup-crew.webp" alt="" loading="lazy">
+      <img decoding="async" src="assets/mockup-entdecken.webp" alt="" loading="lazy">
+    </div>
+    <div>
+      <div class="px-track" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      <div class="px-caps">
+        <article class="px-cap"><span class="px-time">14:30</span><h3>Angekommen.</h3><p>Markiert euer Camp auf der Campkarte. Wer später anreist, läuft direkt zu euch.</p></article>
+        <article class="px-cap"><span class="px-time">16:00</span><h3>Wer bringt den Pavillon?</h3><p>Packliste, Aufgaben und Ausgaben plant ihr gemeinsam. Am Ende weiß jeder, wer wem was schuldet.</p></article>
+        <article class="px-cap"><span class="px-time">18:30</span><h3>Kurz checken.</h3><p>Deine Übersicht zeigt, was ansteht und wer aus der Crew dabei ist. Dann ab aufs Gelände.</p></article>
+        <article class="px-cap"><span class="px-time">21:00</span><h3>Treffpunkt Bar.</h3><p>Einmal gesetzt, sieht ihn die ganze Crew. Wer seinen Standort teilt, taucht live auf. Ben vom Nachbarzelt addest du per QR-Code.</p></article>
+        <article class="px-cap"><span class="px-time">22:45</span><h3>Headliner.</h3><p>Alle gefunden, keiner verloren. Das nächste Festival suchst du dir schon auf dem Heimweg aus.</p></article>
+      </div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -598,7 +841,8 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
       <p>Die Festival-App für dich und deine Crew. Aus Leipzig.</p>
     </div>
     <div class="fcol"><h3>Produkt</h3>
-      <a href="#pin-wrap">Features</a>
+      <a href="#pin-wrap">Funktionen</a>
+      <a href="#praxis">Ein Festivaltag</a>
       <a href="#ups">Updates</a>
       <a href="#faq">FAQ</a>
       <a href="#" data-legal="support">Support</a>
@@ -836,6 +1080,274 @@ footer{background:var(--bg2);border-top:1px solid var(--b);padding:72px var(--pa
   </ul>
 </article>
 
+<script src="assets/js/gsap.min.js" defer></script>
+<script src="assets/js/ScrollTrigger.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+if (document.getElementById('px-night')) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const $ = (id) => document.getElementById(id);
+  let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+
+  /* ── Gelände zeichnen ── */
+  // Wiese: feine Halme
+  const meadow = $('px-meadow');
+  let d = '';
+  for (let i = 0; i < 900; i++) { const x = rnd() * 2400, y = rnd() * 1500; d += `M${x.toFixed(0)} ${y.toFixed(0)}l${(rnd() * 4 - 2).toFixed(1)} -6`; }
+  el('path', { d, stroke: 'rgba(160,170,120,.08)', 'stroke-width': 2, 'stroke-linecap': 'round' }, meadow);
+
+  // Bäume: Waldrand oben links, unten rechts, einzelne am Bach
+  const trees = $('px-trees');
+  const tree = (x, y, s) => el('use', { href: '#px-tree', x: x - 20 * s, y: y - 20 * s, width: 40 * s, height: 40 * s }, trees);
+  for (let i = 0; i < 140; i++) { const x = 200 + rnd() * 880, y = rnd() * (520 - x * .25); if (y > 40) tree(x, y, .8 + rnd() * .7); }
+  for (let i = 0; i < 60; i++) tree(rnd() * 120 + (rnd() > .5 ? 190 : 60), 300 + rnd() * 1150, .7 + rnd() * .6);
+  for (let i = 0; i < 70; i++) { const x = 780 + rnd() * 300, y = 1180 + rnd() * 300; tree(x, y, .8 + rnd() * .6); }
+  for (let i = 0; i < 40; i++) tree(1120 + rnd() * 1240, 1440 + rnd() * 60, .9 + rnd() * .5);
+
+  // Parkplatz
+  const cars = $('px-cars'), carCol = ['#3B3F45', '#2D3238', '#4A4440', '#3A3530', '#2B3A44', '#444'];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 18; c++) {
+    if (rnd() < .12) continue;
+    const x = 270 + c * 27, y = 1220 + r * 48;
+    const g = el('g', { transform: `translate(${x} ${y}) rotate(${(rnd() * 6 - 3).toFixed(1)})` }, cars);
+    el('rect', { x: -8, y: -15, width: 16, height: 30, rx: 5, fill: pick(carCol) }, g);
+    el('rect', { x: -6, y: -8, width: 12, height: 8, rx: 2, fill: 'rgba(160,190,210,.18)' }, g);
+  }
+
+  // Zelte und Pavillons im Camping C
+  const tents = $('px-tents'), tCol = ['#33404C', '#3D3530', '#2E3D34', '#463B33', '#30343F', '#3A3936', '#4A3F35', '#2F3A42'];
+  const lanes = [760, 862, 980];
+  for (let y = 615; y < 1090; y += 30) for (let x = 250; x < 1030; x += 28) {
+    if (lanes.some((l) => Math.abs(y - l) < 24) || Math.abs(x - 620) < 22) continue;
+    if (Math.hypot(x - 560, y - 930) < 48 || rnd() < .14) continue;
+    const jx = x + rnd() * 8 - 4, jy = y + rnd() * 6 - 3, rot = (rnd() * 24 - 12).toFixed(1);
+    const g = el('g', { transform: `translate(${jx.toFixed(1)} ${jy.toFixed(1)}) rotate(${rot})` }, tents);
+    if (rnd() < .1) {
+      el('rect', { x: -14, y: -14, width: 28, height: 28, rx: 2, fill: '#2B2622', stroke: 'rgba(247,242,238,.16)' }, g);
+      el('path', { d: 'M-14 -14L14 14M14 -14L-14 14', stroke: 'rgba(247,242,238,.1)' }, g);
+    } else {
+      const w = 16 + rnd() * 6, h = 12 + rnd() * 4;
+      el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 5, fill: pick(tCol) }, g);
+      el('path', { d: `M${-w / 2 + 3} 0H${w / 2 - 3}`, stroke: 'rgba(247,242,238,.14)', 'stroke-width': 1.5 }, g);
+    }
+  }
+
+  // Food Court: Trucks mit Markise
+  const food = $('px-food');
+  [[1200, 720], [1280, 720], [1200, 790], [1290, 860], [1370, 850], [1210, 900]].forEach(([x, y], i) => {
+    const g = el('g', { transform: `translate(${x} ${y}) rotate(${i % 2 ? 4 : -3})` }, food);
+    el('rect', { x: -30, y: -14, width: 60, height: 28, rx: 5, fill: '#2C2520', stroke: 'rgba(247,242,238,.14)' }, g);
+    el('rect', { x: -30, y: 10, width: 60, height: 8, rx: 2, fill: i % 2 ? '#3A2E26' : '#33302A' }, g);
+  });
+  el('ellipse', { cx: 1290, cy: 800, rx: 150, ry: 120, fill: 'url(#px-warm)' }, food);
+  const lights = $('px-lights');
+  [[[1160, 760], [1400, 760]], [[1160, 830], [1420, 820]], [[1280, 700], [1290, 930]]].forEach(([[x1, y1], [x2, y2]]) => {
+    el('path', { d: `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + 14} ${x2} ${y2}`, stroke: 'rgba(247,242,238,.12)', fill: 'none' }, lights);
+    for (let t = 0; t <= 1.001; t += 1 / 12) {
+      const x = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * (x1 + x2) / 2 + t * t * x2;
+      const y = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * ((y1 + y2) / 2 + 14) + t * t * y2;
+      el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, fill: '#FFC27A', class: 'px-bulb' }, lights);
+    }
+  });
+
+  // Riesenrad
+  const spokes = $('px-spokes'), gond = $('px-gondolas');
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, x = Math.cos(a) * 70, y = Math.sin(a) * 70;
+    el('line', { x1: 0, y1: 0, x2: x.toFixed(1), y2: y.toFixed(1) }, spokes);
+    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 5 }, gond);
+  }
+
+  // Zeltbühne: Zirkuszelt von oben
+  const bigtop = $('px-bigtop');
+  for (let i = 0; i < 16; i++) {
+    const a1 = i * Math.PI / 8, a2 = (i + 1) * Math.PI / 8;
+    el('path', { d: `M0 0L${(Math.cos(a1) * 90).toFixed(1)} ${(Math.sin(a1) * 90).toFixed(1)}A90 90 0 0 1 ${(Math.cos(a2) * 90).toFixed(1)} ${(Math.sin(a2) * 90).toFixed(1)}z`, fill: i % 2 ? '#3A2925' : '#2A211D' }, bigtop);
+  }
+
+  // Publikum: vorne dicht, nach hinten lockerer, Lücken an FOH und Delay-Türmen
+  const crowd = $('px-crowd'), flashes = $('px-flashes');
+  const bands = [['', 'rgba(247,242,238,.34)', 4.4], ['', 'rgba(247,242,238,.22)', 3.6], ['', 'rgba(210,200,190,.16)', 3.2]];
+  for (let i = 0; i < 4200; i++) {
+    const y = 296 + Math.pow(rnd(), 1.7) * 400;
+    const half = 190 + (y - 296) * .42;
+    const x = 2060 + (rnd() * 2 - 1) * Math.min(half, 260);
+    if (Math.abs(x - 2060) < 70 && y > 580 && y < 660) continue;
+    if (Math.hypot(x - 1900, y - 474) < 22 || Math.hypot(x - 2220, y - 474) < 22) continue;
+    const b = bands[y < 420 ? 0 : y < 560 ? 1 : 2];
+    b[0] += `M${x.toFixed(0)} ${y.toFixed(0)}h.1`;
+    if (rnd() < .018) el('circle', { cx: x.toFixed(0), cy: y.toFixed(0), r: 2.2, class: 'px-flash', opacity: 0 }, flashes);
+  }
+  bands.forEach(([d, c, w]) => el('path', { d, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, crowd));
+  // Lichter am Bühnendach und schmale Strahlen
+  const rig = $('px-rig'), beams = $('px-beams');
+  for (let i = 0; i < 12; i++) el('circle', { cx: 1930 + i * 23.6, cy: 168, r: 3 }, rig);
+  for (let i = 0; i < 8; i++) {
+    const x = 1940 + i * 34, g = el('g', { transform: `translate(${x} 262)`, class: 'px-ray' }, beams);
+    el('path', { d: 'M-3 0L-26 380H26L3 0z', fill: 'url(#px-ray)' }, g);
+  }
+
+  // Infrastruktur-Symbole
+  const pois = $('px-pois');
+  const poi = (x, y, label, kind) => {
+    const g = el('g', { transform: `translate(${x} ${y})` }, pois);
+    el('circle', { r: 17, fill: kind === 'med' ? '#3A1C1A' : '#2A2420', stroke: kind === 'med' ? '#FF453A' : 'rgba(247,242,238,.3)', 'stroke-width': 2 }, g);
+    if (kind === 'med') el('path', { d: 'M-2.5 -9h5v6.5h6.5v5h-6.5v6.5h-5v-6.5h-6.5v-5h6.5z', fill: '#FF453A' }, g);
+    else if (kind === 'water') el('path', { d: 'M0 -9C4 -3 7 0 7 4a7 7 0 0 1-14 0c0-4 3-7 7-13z', fill: '#7FB2D9' }, g);
+    else { const t = el('text', { class: 'px-pl', 'text-anchor': 'middle', y: kind === 'wc' ? 4.5 : 6, 'font-size': kind === 'wc' ? 12 : 17 }, g); t.textContent = kind === 'wc' ? 'WC' : 'i'; }
+    if (label) { const t = el('text', { class: 'px-sub', x: 26, y: 5 }, g); t.textContent = label; }
+  };
+  poi(1250, 470, 'Sanitäter', 'med'); poi(1060, 640, '', 'wc'); poi(1060, 1060, '', 'wc'); poi(1700, 800, '', 'wc');
+  poi(1180, 980, '', 'water'); poi(860, 700, '', 'water'); poi(1600, 1080, '', 'info');
+
+  /* ── Marker im Stil der App ── */
+  const square = (parent, icon, label, color = '#E85F00') => {
+    const g = el('g', {}, parent);
+    el('rect', { x: -27, y: -70, width: 54, height: 54, rx: 15, fill: color, stroke: '#fff', 'stroke-width': 3.5 }, g);
+    el('use', { href: icon, x: -14, y: -57, width: 28, height: 28 }, g);
+    if (label) {
+      const t = el('g', { transform: 'translate(0 8)' }, g);
+      el('rect', { x: -56, y: 0, width: 112, height: 28, rx: 14, fill: 'rgba(20,13,10,.9)' }, t);
+      const tx = el('text', { class: 'px-pl', x: 0, y: 19, 'text-anchor': 'middle' }, t); tx.textContent = label;
+    }
+    return g;
+  };
+  square($('px-mTent'), '#px-i-tent', 'Euer Camp');
+  const meet = $('px-mMeet');
+  square(meet, '#px-i-glass', null, '#FF8A2A');
+  const mc = el('g', { transform: 'translate(40 -96)' }, meet);
+  el('rect', { width: 196, height: 58, rx: 16, fill: 'rgba(26,21,19,.96)', stroke: 'rgba(247,242,238,.16)' }, mc);
+  el('path', { d: 'M18 15v28M18 16h20l-5 6.5 5 6.5H18', fill: '#FF6E00', stroke: '#FF6E00', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, mc);
+  el('text', { class: 'px-pl', x: 50, y: 26 }, mc).textContent = 'Treffpunkt Bar';
+  el('text', { class: 'px-pl-m', x: 50, y: 45 }, mc).textContent = 'Heute, 21:00';
+
+  const crewDef = [
+    ['leon', 'Leon', 'gerade eben', 455, 905],
+    ['aylin', 'Aylin', '2 Min.', 670, 1010],
+    ['sophie', 'Sophie', '1 Min.', 1520, 735],
+    ['jonas', 'Jonas', '4 Min.', 1405, 650],
+    ['ben', 'Ben', 'neu in der Crew', 1665, 695],
+  ];
+  const crewG = {};
+  crewDef.forEach(([img, name, meta, x, y]) => {
+    const g = el('g', { transform: `translate(${x} ${y})`, id: 'px-c-' + img }, $('px-crew'));
+    const a = el('g', { transform: 'translate(0 -36)' }, g);
+    el('circle', { r: 26, fill: '#2A221E', stroke: '#F7F2EE', 'stroke-width': 3.5 }, a);
+    el('image', { href: `assets/crew/${img}.png`, x: -21, y: -21, width: 42, height: 42, 'clip-path': 'url(#px-cAv)' }, a);
+    const w = name.length * 8.6 + meta.length * 6.6 + 30;
+    const t = el('g', { transform: 'translate(0 2)' }, g);
+    el('rect', { x: -w / 2, y: 0, width: w, height: 26, rx: 13, fill: 'rgba(20,13,10,.92)' }, t);
+    const tx = el('text', { class: 'px-pl', x: -w / 2 + 12, y: 18, 'font-size': 13.5 }, t); tx.textContent = name + ' ';
+    const ts = el('tspan', { class: 'px-pl-m', dx: 2 }, tx); ts.textContent = meta;
+    crewG[img] = g;
+  });
+
+  /* ── Bewegung ── */
+  const svg = $('px-map'), cam = $('px-cam'), route = $('px-route'), me = $('px-me'), clock = $('px-clock');
+  const len = route.getTotalLength();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit = () => {
+    const W = svg.clientWidth, H = svg.clientHeight, k = Math.max(W / 2400, H / 1500);
+    return { vw: W / k, vh: H / k, ox: (2400 - W / k) / 2, oy: (1500 - H / k) / 2 };
+  };
+
+  if (reduce) {
+    const p = route.getPointAtLength(len);
+    me.setAttribute('transform', `translate(${p.x} ${p.y})`);
+    $('px-beams').setAttribute('opacity', 1);
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    const mob = () => innerWidth <= 900;
+    route.style.strokeDasharray = len;
+    route.style.strokeDashoffset = len;
+    gsap.set(['#px-mMeet', ...Object.values(crewG)], { scale: 0, opacity: 0, transformOrigin: '50% 100%' });
+    gsap.set('#px-mTent', { scale: 0, opacity: 0, transformOrigin: '50% 100%' });
+
+    // Streckenanteil, an dem die Route an der Bar ankommt
+    let AT_BAR = .6, best = 1e9;
+    for (let i = 0; i <= 400; i++) { const q = route.getPointAtLength(len * i / 400), dd = Math.hypot(q.x - 1520, q.y - 650); if (dd < best) { best = dd; AT_BAR = i / 400; } }
+    const st = { p: 0, s: 2.2, ox: 0, oy: 0, overview: 0, min: 14 * 60 + 30 };
+    function render() {
+      if (!svg.clientWidth || !svg.clientHeight) return;
+      const { vw, vh, ox, oy } = fit(), m = mob();
+      const p = route.getPointAtLength(st.p * len);
+      route.style.strokeDashoffset = len * (1 - st.p);
+      me.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      const fx = p.x + st.ox, fy = p.y + st.oy;
+      const fitS = m ? Math.min(vw / 1150, vh / 1000) : Math.min(vw / 2300, vh / 1400) * 1.02;
+      const base = st.s * (m ? .72 : 1);
+      const s = base + (fitS - base) * st.overview;
+      const cx = fx + ((m ? 1720 : 1680) - fx) * st.overview, cy = fy + ((m ? 640 : 720) - fy) * st.overview;
+      const sx = ox + vw * (m ? .5 : .53), sy = oy + vh * (m ? .34 : .5);
+      cam.setAttribute('transform', `translate(${(sx - cx * s).toFixed(1)} ${(sy - cy * s).toFixed(1)}) scale(${s.toFixed(4)})`);
+      const h = Math.floor(st.min / 60), mi = Math.round(st.min % 60);
+      clock.textContent = `Samstag, ${h}:${String(mi).padStart(2, '0')}`;
+    }
+
+    const caps = gsap.utils.toArray('.px-cap'), bars = gsap.utils.toArray('.px-track b');
+    const shots = [gsap.utils.toArray('.px-phone img'), gsap.utils.toArray('.px-thumb img')];
+    const pop = { scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.8)' };
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' }, onUpdate: render,
+      scrollTrigger: { trigger: '#px-night', start: 'top top', end: () => '+=' + innerHeight * (mob() ? 4 : 5), pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    const step = (k, at) => {
+      tl.to(caps[k - 1], { autoAlpha: 0, y: -14, duration: .3 }, at)
+        .fromTo(caps[k], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .4 }, at + .15);
+      shots.forEach((s) => tl.to(s[k - 1], { opacity: 0, duration: .35 }, at).fromTo(s[k], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45 }, at + .1));
+    };
+    const T = 2; // Länge pro Schritt
+
+    // 1 · Ankunft
+    tl.to('#px-mTent', pop, .1).to(bars[0], { scaleX: 1, duration: T }, 0)
+      .fromTo(st, { min: 14 * 60 + 30 }, { min: 15 * 60 + 55, duration: T, immediateRender: false }, 0)
+      .to(crewG.leon, pop, .7);
+    // 2 · Planen am Camp
+    step(1, T); tl.to(bars[1], { scaleX: 1, duration: T }, T)
+      .to(st, { s: 2.8, oy: -10, duration: T * .6, ease: 'power2.inOut' }, T)
+      .to(crewG.aylin, pop, T + .3)
+      .fromTo(st, { min: 16 * 60 }, { min: 18 * 60 + 25, duration: T, immediateRender: false }, T);
+    // 3 · Los aufs Gelände
+    step(2, T * 2); tl.to(bars[2], { scaleX: 1, duration: T }, T * 2)
+      .to(st, { p: AT_BAR, duration: T * .95, ease: 'power1.inOut' }, T * 2)
+      .to(st, { s: 1.9, oy: 0, duration: T, ease: 'power2.inOut' }, T * 2)
+      .fromTo(st, { min: 18 * 60 + 30 }, { min: 20 * 60 + 58, duration: T, immediateRender: false }, T * 2)
+      .to([crewG.leon, crewG.aylin], { scale: 0, opacity: 0, duration: .3 }, T * 2.2);
+    // 4 · Treffpunkt und Crew live
+    step(3, T * 3); tl.to(bars[3], { scaleX: 1, duration: T }, T * 3)
+      .to('#px-mMeet', pop, T * 3 + .1)
+      .to(st, { s: 2.1, ox: 40, oy: -30, duration: T, ease: 'power2.inOut' }, T * 3)
+      .to([crewG.jonas, crewG.sophie], { ...pop, stagger: .3 }, T * 3 + .5)
+      .to(crewG.ben, pop, T * 3 + 1.2)
+      .fromTo(st, { min: 21 * 60 }, { min: 22 * 60 + 40, duration: T, immediateRender: false }, T * 3);
+    // 5 · Headliner, Blick aufs ganze Gelände
+    step(4, T * 4); tl.to(bars[4], { scaleX: 1, duration: T }, T * 4)
+      .to(st, { p: 1, ox: 0, oy: 0, duration: T * .7, ease: 'power1.inOut' }, T * 4)
+      .to(st, { overview: 1, duration: T * .6, ease: 'power2.inOut' }, T * 4 + T * .55)
+      .to('#px-beams', { opacity: 1, duration: .6 }, T * 4 + .5)
+      .to(['#px-scrL', '#px-scrR'], { attr: { fill: '#B8570F' }, duration: .6 }, T * 4 + .5)
+      .to('#px-haze', { opacity: 1, duration: .6 }, T * 4 + .5)
+      .to('#px-rig', { opacity: 1, duration: .4 }, T * 4 + .5)
+      .to('.px-flash', { opacity: 1, duration: .3, stagger: { each: .004, from: 'random' } }, T * 4 + .9)
+      .fromTo(st, { min: 22 * 60 + 45 }, { min: 23 * 60, duration: T, immediateRender: false }, T * 4)
+      .to({}, { duration: .3 }, T * 5);
+
+    // Kleine Dauerbewegungen, nicht ans Scrollen gebunden
+    gsap.to('#px-mePulse', { attr: { r: 30 }, opacity: 0, duration: 1.8, repeat: -1, ease: 'power1.out' });
+    gsap.to('#px-wheel', { rotation: 360, svgOrigin: '0 0', duration: 60, repeat: -1, ease: 'none' });
+    gsap.fromTo('.px-ray', { rotation: (i) => (i % 2 ? 14 : -14) }, { rotation: (i) => (i % 2 ? -14 : 14), svgOrigin: '0 0', duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .12 });
+    gsap.to('.px-bulb', { opacity: .45, duration: 1.1, stagger: { each: .07, repeat: -1, yoyo: true } });
+
+    render();
+    addEventListener('resize', render);
+    document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+}
+
+});
+</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -874,7 +1386,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 $$('.rv').forEach(el=>obs.observe(el));
 
 // ── CHAPTER BAR ──
-const CHAPS=['hero','pin-wrap','feats','ups','faq'];
+const CHAPS=['hero','pin-wrap','praxis','feats','ups','faq'];
 $$('.cs').forEach(s=>s.addEventListener('click',()=>$('#'+CHAPS[+s.dataset.i]).scrollIntoView({behavior:reduce?'auto':'smooth'})));
 function trackChapters(){
   const mid=scrollY+innerHeight*.45;let found=0;
@@ -884,27 +1396,18 @@ function trackChapters(){
 }
 addEventListener('scroll',trackChapters,{passive:true});trackChapters();
 
-// ── PINNED SCROLL ──
-const pw=$('#pin-wrap'),pBgs=['s0','s1','s2','s3','s4'];let pCur=0;
-const desktop=matchMedia('(min-width:769px)');
+// ── FUNKTIONEN: aktive Szene folgt dem Text in der Bildschirmmitte ──
+const pBgs=['s0','s1','s2','s3','s4'],pbg=$('#pbg');let pCur=0;
 function showScene(idx){
   if(idx===pCur)return;pCur=idx;
   $$('.pin-scene').forEach((s,i)=>s.classList.toggle('active',i===idx));
   $$('.ps').forEach((s,i)=>s.classList.toggle('on',i===idx));
-  const pbg=$('#pbg');pBgs.forEach(c=>pbg.classList.remove(c));pbg.classList.add(pBgs[idx]);
+  pBgs.forEach(c=>pbg.classList.remove(c));pbg.classList.add(pBgs[idx]);
   $$('.pp-item').forEach((p,i)=>{p.classList.toggle('active',i===idx);p.setAttribute('aria-current',i===idx?'step':'false')});
 }
-function updatePin(){
-  if(!desktop.matches)return;
-  const r=pw.getBoundingClientRect();
-  const prog=Math.max(0,Math.min(1,-r.top/(pw.offsetHeight-innerHeight)));
-  showScene(Math.min(4,Math.floor(prog*5)));
-}
-addEventListener('scroll',updatePin,{passive:true});updatePin();
-$$('.pp-item').forEach(b=>b.addEventListener('click',()=>{
-  const i=+b.dataset.scene,span=pw.offsetHeight-innerHeight;
-  scrollTo({top:pw.offsetTop+span*(i+.5)/5,behavior:reduce?'auto':'smooth'});
-}));
+const sceneObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)showScene(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.pin-scene').forEach(s=>sceneObs.observe(s));
+$$('.pp-item').forEach(b=>b.addEventListener('click',()=>$('#ps'+b.dataset.scene).scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})));
 
 // ── FEATURE DETAILS ──
 const fdata=[
