@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HRF6A7V642.com.festimap.festimap"],
+        "components": [
+          { "/": "/add.html*",  "comment": "Freund hinzufügen" },
+          { "/": "/join.html*", "comment": "Crew beitreten" },
+          { "/": "/festival.html*", "comment": "Festival öffnen" }
+        ]
+      }
+    ]
+  }
+}
