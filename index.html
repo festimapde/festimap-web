@@ -154,6 +154,14 @@ nav .logo{justify-self:center;font-size:19px}
 .pp-item.active .pp-dot{background:var(--o);border-color:var(--o);transform:scale(1.5)}
 @media(max-width:1180px){.pin-progress{display:none}}
 
+/* ── LEISTUNG AM HANDY: keine teuren Unschärfen und Dauer-Animationen ── */
+@media (max-width:900px){
+  nav.s{background:rgba(14,11,10,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .orb{animation:none}
+  .px-copy,.px-clock{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(26,21,19,.97)}
+  .ov.on{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,11,10,.97)}
+}
+
 /* ── PRAXISBEISPIEL: EIN FESTIVALTAG ── */
 #praxis{background:#100D0B}
 .px-hd{max-width:1320px;margin:0 auto;padding:clamp(88px,12vw,140px) var(--pad) clamp(40px,5vw,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
@@ -1088,6 +1096,7 @@ if (document.getElementById('px-night')) {
   const NS = 'http://www.w3.org/2000/svg';
   const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const $ = (id) => document.getElementById(id);
+  const LITE = innerWidth <= 900 || (navigator.hardwareConcurrency || 8) <= 4;
   let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const pick = (a) => a[Math.floor(rnd() * a.length)];
 
@@ -1095,15 +1104,15 @@ if (document.getElementById('px-night')) {
   // Wiese: feine Halme
   const meadow = $('px-meadow');
   let d = '';
-  for (let i = 0; i < 900; i++) { const x = rnd() * 2400, y = rnd() * 1500; d += `M${x.toFixed(0)} ${y.toFixed(0)}l${(rnd() * 4 - 2).toFixed(1)} -6`; }
+  for (let i = 0; i < (LITE ? 0 : 900); i++) { const x = rnd() * 2400, y = rnd() * 1500; d += `M${x.toFixed(0)} ${y.toFixed(0)}l${(rnd() * 4 - 2).toFixed(1)} -6`; }
   el('path', { d, stroke: 'rgba(160,170,120,.08)', 'stroke-width': 2, 'stroke-linecap': 'round' }, meadow);
 
   // Bäume: Waldrand oben links, unten rechts, einzelne am Bach
   const trees = $('px-trees');
   const tree = (x, y, s) => el('use', { href: '#px-tree', x: x - 20 * s, y: y - 20 * s, width: 40 * s, height: 40 * s }, trees);
-  for (let i = 0; i < 140; i++) { const x = 200 + rnd() * 880, y = rnd() * (520 - x * .25); if (y > 40) tree(x, y, .8 + rnd() * .7); }
-  for (let i = 0; i < 60; i++) tree(rnd() * 120 + (rnd() > .5 ? 190 : 60), 300 + rnd() * 1150, .7 + rnd() * .6);
-  for (let i = 0; i < 70; i++) { const x = 780 + rnd() * 300, y = 1180 + rnd() * 300; tree(x, y, .8 + rnd() * .6); }
+  for (let i = 0; i < (LITE ? 70 : 140); i++) { const x = 200 + rnd() * 880, y = rnd() * (520 - x * .25); if (y > 40) tree(x, y, .8 + rnd() * .7); }
+  for (let i = 0; i < (LITE ? 25 : 60); i++) tree(rnd() * 120 + (rnd() > .5 ? 190 : 60), 300 + rnd() * 1150, .7 + rnd() * .6);
+  for (let i = 0; i < (LITE ? 35 : 70); i++) { const x = 780 + rnd() * 300, y = 1180 + rnd() * 300; tree(x, y, .8 + rnd() * .6); }
   for (let i = 0; i < 40; i++) tree(1120 + rnd() * 1240, 1440 + rnd() * 60, .9 + rnd() * .5);
 
   // Parkplatz
@@ -1121,7 +1130,7 @@ if (document.getElementById('px-night')) {
   const lanes = [760, 862, 980];
   for (let y = 615; y < 1090; y += 30) for (let x = 250; x < 1030; x += 28) {
     if (lanes.some((l) => Math.abs(y - l) < 24) || Math.abs(x - 620) < 22) continue;
-    if (Math.hypot(x - 560, y - 930) < 48 || rnd() < .14) continue;
+    if (Math.hypot(x - 560, y - 930) < 48 || rnd() < (LITE ? .45 : .14)) continue;
     const jx = x + rnd() * 8 - 4, jy = y + rnd() * 6 - 3, rot = (rnd() * 24 - 12).toFixed(1);
     const g = el('g', { transform: `translate(${jx.toFixed(1)} ${jy.toFixed(1)}) rotate(${rot})` }, tents);
     if (rnd() < .1) {
@@ -1170,7 +1179,7 @@ if (document.getElementById('px-night')) {
   // Publikum: vorne dicht, nach hinten lockerer, Lücken an FOH und Delay-Türmen
   const crowd = $('px-crowd'), flashes = $('px-flashes');
   const bands = [['', 'rgba(247,242,238,.34)', 4.4], ['', 'rgba(247,242,238,.22)', 3.6], ['', 'rgba(210,200,190,.16)', 3.2]];
-  for (let i = 0; i < 4200; i++) {
+  for (let i = 0; i < (LITE ? 1500 : 4200); i++) {
     const y = 296 + Math.pow(rnd(), 1.7) * 400;
     const half = 190 + (y - 296) * .42;
     const x = 2060 + (rnd() * 2 - 1) * Math.min(half, 260);
@@ -1178,7 +1187,7 @@ if (document.getElementById('px-night')) {
     if (Math.hypot(x - 1900, y - 474) < 22 || Math.hypot(x - 2220, y - 474) < 22) continue;
     const b = bands[y < 420 ? 0 : y < 560 ? 1 : 2];
     b[0] += `M${x.toFixed(0)} ${y.toFixed(0)}h.1`;
-    if (rnd() < .018) el('circle', { cx: x.toFixed(0), cy: y.toFixed(0), r: 2.2, class: 'px-flash', opacity: 0 }, flashes);
+    if (rnd() < (LITE ? .03 : .018)) el('circle', { cx: x.toFixed(0), cy: y.toFixed(0), r: 2.2, class: 'px-flash', opacity: 0 }, flashes);
   }
   bands.forEach(([d, c, w]) => el('path', { d, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, crowd));
   // Lichter am Bühnendach und schmale Strahlen
@@ -1235,7 +1244,7 @@ if (document.getElementById('px-night')) {
     const g = el('g', { transform: `translate(${x} ${y})`, id: 'px-c-' + img }, $('px-crew'));
     const a = el('g', { transform: 'translate(0 -36)' }, g);
     el('circle', { r: 26, fill: '#2A221E', stroke: '#F7F2EE', 'stroke-width': 3.5 }, a);
-    el('image', { href: `assets/crew/${img}.png`, x: -21, y: -21, width: 42, height: 42, 'clip-path': 'url(#px-cAv)' }, a);
+    el('image', { href: `assets/crew/${img}.webp`, x: -21, y: -21, width: 42, height: 42, 'clip-path': 'url(#px-cAv)' }, a);
     const w = name.length * 8.6 + meta.length * 6.6 + 30;
     const t = el('g', { transform: 'translate(0 2)' }, g);
     el('rect', { x: -w / 2, y: 0, width: w, height: 26, rx: 13, fill: 'rgba(20,13,10,.92)' }, t);
@@ -1259,6 +1268,7 @@ if (document.getElementById('px-night')) {
     $('px-beams').setAttribute('opacity', 1);
   } else {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const mob = () => innerWidth <= 900;
     route.style.strokeDasharray = len;
     route.style.strokeDashoffset = len;
@@ -1334,11 +1344,14 @@ if (document.getElementById('px-night')) {
       .fromTo(st, { min: 22 * 60 + 45 }, { min: 23 * 60, duration: T, immediateRender: false }, T * 4)
       .to({}, { duration: .3 }, T * 5);
 
-    // Kleine Dauerbewegungen, nicht ans Scrollen gebunden
-    gsap.to('#px-mePulse', { attr: { r: 30 }, opacity: 0, duration: 1.8, repeat: -1, ease: 'power1.out' });
-    gsap.to('#px-wheel', { rotation: 360, svgOrigin: '0 0', duration: 60, repeat: -1, ease: 'none' });
-    gsap.fromTo('.px-ray', { rotation: (i) => (i % 2 ? 14 : -14) }, { rotation: (i) => (i % 2 ? -14 : 14), svgOrigin: '0 0', duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .12 });
-    gsap.to('.px-bulb', { opacity: .45, duration: 1.1, stagger: { each: .07, repeat: -1, yoyo: true } });
+    // Kleine Dauerbewegungen: laufen nur, solange der Abschnitt sichtbar ist. Auf schwächeren Geräten aus.
+    const loops = LITE ? [] : [
+      gsap.to('#px-mePulse', { attr: { r: 30 }, opacity: 0, duration: 1.8, repeat: -1, ease: 'power1.out', paused: true }),
+      gsap.to('#px-wheel', { rotation: 360, svgOrigin: '0 0', duration: 60, repeat: -1, ease: 'none', paused: true }),
+      gsap.fromTo('.px-ray', { rotation: (i) => (i % 2 ? 14 : -14) }, { rotation: (i) => (i % 2 ? -14 : 14), svgOrigin: '0 0', duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .12, paused: true }),
+      gsap.to('.px-bulb', { opacity: .45, duration: 1.1, stagger: { each: .07, repeat: -1, yoyo: true }, paused: true })
+    ];
+    ScrollTrigger.create({ trigger: '#px-night', start: 'top bottom', end: 'bottom top', onToggle: (self) => loops.forEach((t) => (self.isActive ? t.play() : t.pause())) });
 
     render();
     addEventListener('resize', render);
@@ -1363,7 +1376,7 @@ addEventListener('scroll',()=>nb.classList.toggle('s',scrollY>60),{passive:true}
 
 // ── STARS (nur solange der Hero sichtbar ist) ──
 const cv=$('#c'),cx=cv.getContext('2d');let stars=[],heroVisible=true,raf;
-function rs(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:120},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.3,o:Math.random()*.5+.1,s:Math.random()*.4+.05}))}
+function rs(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:innerWidth<=900?50:120},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.3,o:Math.random()*.5+.1,s:Math.random()*.4+.05}))}
 function ds(){cx.clearRect(0,0,cv.width,cv.height);const t=Date.now();stars.forEach(s=>{const o=Math.max(0,Math.min(.75,s.o+Math.sin(t*s.s*.001)*.15));cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fillStyle=`rgba(255,255,255,${o})`;cx.fill()});if(heroVisible&&!reduce)raf=requestAnimationFrame(ds)}
 rs();ds();addEventListener('resize',rs,{passive:true});
 new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;cancelAnimationFrame(raf);if(heroVisible)ds()}).observe($('#hero'));
